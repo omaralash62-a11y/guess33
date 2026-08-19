@@ -1,0 +1,26 @@
+[app]
+
+title = GUESS 33
+package.name = guess33
+package.domain = org.guess33
+
+source.dir = .
+source.include_exts = py,png,jpg,jpeg,wav,mp3,kv,atlas,ttf
+
+version = 1.0
+
+requirements = python3,kivy
+
+orientation = portrait
+
+fullscreen = 1
+
+android.api = 35
+android.minapi = 24
+
+android.archs = arm64-v8a
+
+[buildozer]
+
+log_level = 2
+warn_on_root = 0
