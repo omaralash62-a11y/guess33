@@ -1,36 +1,20 @@
-name: Build APK
+[app]
+title = Guess 33
+package.name = guess33
+package.domain = org.guess33
 
-on:
-  workflow_dispatch:
+source.dir = .
+source.include_exts = py,png,jpg,jpeg,wav,mp3
 
-jobs:
-  build:
-    runs-on: ubuntu-22.04
+requirements = python3,kivy
 
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+orientation = portrait
+fullscreen = 1
 
-      - name: Install dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y \
-            git zip unzip openjdk-17-jdk \
-            autoconf automake libtool pkg-config \
-            zlib1g-dev libncurses5-dev libncursesw5-dev \
-            libtinfo5 cmake
+android.api = 35
+android.minapi = 24
+android.archs = arm64-v8a,armeabi-v7a
 
-      - name: Install Buildozer
-        run: |
-          python3 -m pip install --upgrade pip
-          python3 -m pip install buildozer cython==0.29.36
-
-      - name: Build APK
-        run: |
-          buildozer -v android debug
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: guess33-apk
-          path: bin/*.apk
+[buildozer]
+log_level = 2
+warn_on_root = 0
