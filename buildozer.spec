@@ -13,6 +13,7 @@ requirements = python3,kivy
 orientation = portrait
 fullscreen = 1
 
+android.sdk_path = /usr/local/lib/android/sdk
 android.api = 35
 android.minapi = 24
 android.archs = arm64-v8a,armeabi-v7a
